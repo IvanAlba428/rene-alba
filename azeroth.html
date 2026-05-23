@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZEROTH – Soporte Técnico Profesional</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #4169E1;
+    --azul-dark: #2a4abf;
+    --azul-light: #6a8fea;
+    --blanco: #F5F5DC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #f8f9ff; color: #1a1a2e; scroll-behavior: smooth; }
+  h1,h2,h3,h4 { font-family: 'Rajdhani', sans-serif; }
+
+  /* NAV */
+  nav { background: #0d1b4b; position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 20px rgba(65,105,225,0.3); }
+  .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo-fix { display:none; }
+  .logo { font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  .logo span { color: #6a8fea; }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a { color: #bcc8f0; font-size: 0.85rem; font-weight: 500; padding: 0.5rem 0.85rem; border-radius: 6px; text-decoration: none; transition: all 0.2s; cursor: pointer; }
+  .nav-links a:hover { background: rgba(65,105,225,0.3); color: #fff; }
+  .nav-btn { background: var(--azul); color: #fff !important; border-radius: 8px !important; }
+  .nav-btn:hover { background: var(--azul-dark) !important; }
+  .cart-icon { position: relative; cursor: pointer; color: #bcc8f0; padding: 0.5rem; }
+  .cart-badge { position: absolute; top: -2px; right: -2px; background: #e74c3c; color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  /* SECTIONS */
+  section { display: none; }
+  section.active { display: block; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0d1b4b 0%, #1a3580 50%, #0d1b4b 100%); min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234169E1' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-content { position: relative; max-width: 1280px; margin: 0 auto; padding: 4rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-badge { display: inline-block; background: rgba(65,105,225,0.25); border: 1px solid rgba(65,105,225,0.5); color: #a0b4f5; font-size: 0.75rem; font-weight: 600; padding: 0.35rem 1rem; border-radius: 50px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .hero h1 { font-size: 3.5rem; font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 1.25rem; }
+  .hero h1 span { color: #6a8fea; }
+  .hero p { color: #8fa4d4; font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--azul); color: #fff; padding: 0.85rem 2rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--azul-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(65,105,225,0.4); }
+  .btn-outline { background: transparent; color: #fff; padding: 0.85rem 2rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .hero-video { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5); border: 1px solid rgba(65,105,225,0.3); }
+  .hero-video video { width: 100%; display: block; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2.5rem; }
+  .stat-item { text-align: center; }
+  .stat-item .num { font-family: 'Rajdhani'; font-size: 2rem; font-weight: 700; color: #6a8fea; }
+  .stat-item .lbl { font-size: 0.75rem; color: #8fa4d4; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* CARDS general */
+  .section-wrap { max-width: 1280px; margin: 0 auto; padding: 4rem 1.5rem; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-header h2 { font-size: 2.5rem; font-weight: 700; color: #0d1b4b; margin-bottom: 0.75rem; }
+  .section-header p { color: #6b7280; max-width: 560px; margin: 0 auto; }
+  .section-header .tag { display: inline-block; background: #e8eeff; color: var(--azul); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.9rem; border-radius: 50px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
+
+  /* CATALOG */
+  #catalog { background: #f8f9ff; }
+  .filters { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem; }
+  .filter-btn { padding: 0.5rem 1.25rem; border-radius: 50px; border: 1.5px solid #d1d5db; background: #fff; color: #374151; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--azul); color: #fff; border-color: var(--azul); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+  .product-card { background: #fff; border-radius: 14px; border: 1px solid #e5e7eb; overflow: hidden; transition: all 0.25s; position: relative; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(65,105,225,0.12); border-color: var(--azul-light); }
+  .product-img { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; background: linear-gradient(135deg, #e8eeff, #f0f4ff); }
+  .product-body { padding: 1.25rem; }
+  .product-cat { font-size: 0.7rem; font-weight: 600; color: var(--azul); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+  .product-name { font-family: 'Rajdhani'; font-size: 1.15rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.35rem; }
+  .product-stock { font-size: 0.78rem; color: #6b7280; margin-bottom: 0.75rem; }
+  .product-price { font-family: 'Rajdhani'; font-size: 1.4rem; font-weight: 700; color: #0d1b4b; margin-bottom: 1rem; }
+  .add-cart-btn { width: 100%; background: var(--azul); color: #fff; border: none; border-radius: 8px; padding: 0.65rem; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+  .add-cart-btn:hover { background: var(--azul-dark); }
+  .badge-stock { position: absolute; top: 12px; right: 12px; background: #dcfce7; color: #166534; font-size: 0.65rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 50px; }
+
+  /* CART PANEL */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: none; }
+  .cart-overlay.open { display: flex; justify-content: flex-end; }
+  .cart-panel { background: #fff; width: 400px; max-width: 100%; height: 100vh; overflow-y: auto; padding: 2rem 1.5rem; display: flex; flex-direction: column; }
+  .cart-panel h3 { font-family: 'Rajdhani'; font-size: 1.5rem; font-weight: 700; color: #0d1b4b; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #f0f0f0; align-items: center; }
+  .cart-item-icon { font-size: 2rem; width: 50px; height: 50px; background: #e8eeff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; color: #1a1a2e; }
+  .cart-item-price { font-size: 0.85rem; color: var(--azul); font-weight: 600; margin-top: 0.2rem; }
+  .cart-item-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+  .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+  .cart-total { margin-top: auto; padding-top: 1.5rem; border-top: 2px solid #e5e7eb; }
+  .cart-total-row { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; color: #0d1b4b; margin-bottom: 1rem; }
+  .checkout-btn { width: 100%; background: var(--azul); color: #fff; border: none; border-radius: 10px; padding: 1rem; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 0.5rem; }
+
+  /* DASHBOARD */
+  #dashboard { background: #f0f4ff; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .kpi-card { background: #fff; border-radius: 14px; padding: 1.5rem; border: 1px solid #e5e7eb; position: relative; overflow: hidden; }
+  .kpi-card::after { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--azul); border-radius: 4px 0 0 4px; }
+  .kpi-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .kpi-label { font-size: 0.78rem; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 0.4rem; }
+  .kpi-value { font-family: 'Rajdhani'; font-size: 2rem; font-weight: 700; color: #0d1b4b; }
+  .kpi-sub { font-size: 0.75rem; color: #10b981; font-weight: 500; margin-top: 0.25rem; }
+  .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  .dash-card { background: #fff; border-radius: 14px; padding: 1.5rem; border: 1px solid #e5e7eb; }
+  .dash-card h4 { font-family: 'Rajdhani'; font-size: 1.1rem; font-weight: 700; color: #0d1b4b; margin-bottom: 1.25rem; }
+  .bar-chart { display: flex; flex-direction: column; gap: 0.75rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.75rem; }
+  .bar-label { font-size: 0.78rem; color: #6b7280; width: 60px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 10px; background: #f3f4f6; border-radius: 50px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--azul), var(--azul-light)); border-radius: 50px; transition: width 0.8s ease; }
+  .bar-val { font-size: 0.78rem; font-weight: 600; color: #374151; width: 80px; text-align: right; flex-shrink: 0; }
+  .clients-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .clients-table th { text-align: left; padding: 0.6rem 0.75rem; background: #f9fafb; color: #6b7280; font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e5e7eb; }
+  .clients-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #f3f4f6; color: #374151; }
+  .clients-table tr:hover td { background: #f9faff; }
+
+  /* CHATBOT */
+  #chatbot-section { background: #f8f9ff; }
+  .chat-container { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 20px; border: 1px solid #e5e7eb; overflow: hidden; box-shadow: 0 10px 40px rgba(65,105,225,0.1); }
+  .chat-header { background: linear-gradient(135deg, #0d1b4b, #1a3580); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .chat-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--azul); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; border: 2px solid rgba(255,255,255,0.3); }
+  .chat-header-info h4 { color: #fff; font-family: 'Rajdhani'; font-size: 1.1rem; font-weight: 700; }
+  .chat-header-info p { color: #8fa4d4; font-size: 0.78rem; }
+  .online-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block; margin-right: 4px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .chat-messages { height: 380px; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; background: #f9faff; }
+  .msg { display: flex; gap: 0.75rem; align-items: flex-end; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-bubble { max-width: 75%; padding: 0.75rem 1rem; border-radius: 16px; font-size: 0.88rem; line-height: 1.5; }
+  .msg.bot .msg-bubble { background: #fff; border: 1px solid #e5e7eb; color: #374151; border-radius: 16px 16px 16px 4px; }
+  .msg.user .msg-bubble { background: var(--azul); color: #fff; border-radius: 16px 16px 4px 16px; }
+  .msg-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .msg.bot .msg-avatar { background: #e8eeff; }
+  .msg.user .msg-avatar { background: var(--azul-dark); color: #fff; font-size: 0.75rem; font-weight: 700; }
+  .chat-input-area { padding: 1rem 1.25rem; border-top: 1px solid #e5e7eb; display: flex; gap: 0.75rem; background: #fff; }
+  .chat-input { flex: 1; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.9rem; font-family: 'Inter'; outline: none; color: #1a1a2e; }
+  .chat-input:focus { border-color: var(--azul); }
+  .chat-send { background: var(--azul); color: #fff; border: none; border-radius: 10px; padding: 0.65rem 1.25rem; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+  .chat-send:hover { background: var(--azul-dark); }
+  .quick-btns { padding: 0.75rem 1.25rem; display: flex; gap: 0.5rem; flex-wrap: wrap; background: #fff; border-top: 1px solid #f3f4f6; }
+  .quick-btn { padding: 0.4rem 0.85rem; border-radius: 50px; border: 1px solid #d1d5db; background: #f9fafb; font-size: 0.78rem; color: #374151; cursor: pointer; transition: all 0.15s; }
+  .quick-btn:hover { border-color: var(--azul); color: var(--azul); background: #e8eeff; }
+  .typing { display: flex; gap: 4px; padding: 0.75rem 1rem; }
+  .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--azul-light); animation: bounce 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+  /* FORMS */
+  #login-section, #register-section, #contact-section { background: #f8f9ff; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; max-width: 1000px; margin: 0 auto; }
+  .form-card { background: #fff; border-radius: 18px; padding: 2.5rem; border: 1px solid #e5e7eb; box-shadow: 0 10px 40px rgba(65,105,225,0.08); }
+  .form-card h3 { font-family: 'Rajdhani'; font-size: 1.8rem; font-weight: 700; color: #0d1b4b; margin-bottom: 0.5rem; }
+  .form-card p { color: #6b7280; font-size: 0.88rem; margin-bottom: 2rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: #374151; margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.9rem; font-family: 'Inter'; color: #1a1a2e; outline: none; transition: border-color 0.2s; background: #fafafa; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--azul); background: #fff; box-shadow: 0 0 0 3px rgba(65,105,225,0.08); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit { width: 100%; background: var(--azul); color: #fff; border: none; border-radius: 10px; padding: 0.9rem; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+  .form-submit:hover { background: var(--azul-dark); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(65,105,225,0.3); }
+  .form-link { text-align: center; margin-top: 1rem; font-size: 0.85rem; color: #6b7280; }
+  .form-link a { color: var(--azul); text-decoration: none; font-weight: 600; cursor: pointer; }
+  .form-illus { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+  .form-illus h2 { font-family: 'Rajdhani'; font-size: 2.5rem; font-weight: 700; color: #0d1b4b; line-height: 1.2; }
+  .form-illus h2 span { color: var(--azul); }
+  .form-illus p { color: #6b7280; line-height: 1.7; }
+  .feature-list { display: flex; flex-direction: column; gap: 0.85rem; }
+  .feature-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: #374151; }
+  .feature-icon { width: 32px; height: 32px; background: #e8eeff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+  /* CONTACT MAP */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; max-width: 1000px; margin: 0 auto; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-info-card { background: #fff; border-radius: 14px; padding: 1.5rem; border: 1px solid #e5e7eb; display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-info-icon { width: 44px; height: 44px; background: #e8eeff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+  .contact-info-card h4 { font-weight: 700; color: #0d1b4b; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .contact-info-card p { color: #6b7280; font-size: 0.83rem; line-height: 1.5; }
+
+  /* PROMO VOLANTES */
+  #promo-section { background: #0d1b4b; }
+  .promo-wrap { max-width: 1280px; margin: 0 auto; padding: 4rem 1.5rem; }
+  .promo-header { text-align: center; margin-bottom: 3rem; }
+  .promo-header h2 { font-family: 'Rajdhani'; font-size: 2.5rem; color: #fff; font-weight: 700; }
+  .promo-header p { color: #8fa4d4; margin-top: 0.5rem; }
+  .flyers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .flyer-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(65,105,225,0.3); background: linear-gradient(135deg, #1a3580, #0d1b4b); padding: 2rem; position: relative; }
+  .flyer-card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: rgba(65,105,225,0.15); }
+  .flyer-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .flyer-card h4 { font-family: 'Rajdhani'; font-size: 1.4rem; color: #fff; font-weight: 700; margin-bottom: 0.5rem; }
+  .flyer-card p { color: #8fa4d4; font-size: 0.85rem; line-height: 1.6; }
+  .flyer-tag { display: inline-block; background: var(--azul); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 50px; margin-top: 1rem; letter-spacing: 1px; text-transform: uppercase; }
+  .promo-video-wrap { margin-top: 3rem; border-radius: 16px; overflow: hidden; border: 1px solid rgba(65,105,225,0.3); }
+  .promo-video-wrap video { width: 100%; display: block; max-height: 400px; object-fit: cover; }
+
+  /* FOOTER */
+  footer { background: #060d2e; color: #8fa4d4; padding: 3rem 1.5rem 1.5rem; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; margin-top: 0.75rem; color: #6b7e9c; max-width: 280px; }
+  .footer-brand .logo { font-size: 1.4rem; display: inline-block; margin-bottom: 0.5rem; }
+  .footer-col h5 { font-family: 'Rajdhani'; font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { color: #6b7e9c; font-size: 0.85rem; text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--azul-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-bottom p { font-size: 0.8rem; color: #4a5568; }
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-link { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #6b7e9c; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .social-link:hover { background: var(--azul); color: #fff; border-color: var(--azul); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; right: 2rem; background: #0d1b4b; color: #fff; padding: 0.85rem 1.5rem; border-radius: 12px; font-size: 0.9rem; font-weight: 500; z-index: 9999; transform: translateY(100px); opacity: 0; transition: all 0.3s; border-left: 4px solid var(--azul); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-video { display: none; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .flyers-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">⚡ <span>AZEROTH</span></div>
+    <div class="nav-links">
+      <a onclick="showSection('home')">Inicio</a>
+      <a onclick="showSection('catalog')">Catálogo</a>
+      <a onclick="showSection('dashboard')">Dashboard</a>
+      <a onclick="showSection('chatbot-section')">Chatbot</a>
+      <a onclick="showSection('promo-section')">Promociones</a>
+      <a onclick="showSection('contact-section')">Contacto</a>
+      <a onclick="showSection('login-section')" class="nav-btn">Iniciar sesión</a>
+    </div>
+    <div class="cart-icon" onclick="toggleCart()">
+      🛒 <span class="cart-badge" id="cart-count">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="if(event.target===this)toggleCart()">
+  <div class="cart-panel">
+    <h3>Mi carrito <button onclick="toggleCart()" style="background:none;border:none;cursor:pointer;font-size:1.4rem;color:#6b7280;">✕</button></h3>
+    <div id="cart-items" style="flex:1;overflow-y:auto;"></div>
+    <div class="cart-total">
+      <div class="cart-total-row"><span>Total</span><span id="cart-total-val">$0</span></div>
+      <button class="checkout-btn" onclick="checkout()">Finalizar compra →</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">🔧 Soporte Técnico Profesional</div>
+        <h1>Tu equipo en<br>las mejores <span>manos</span></h1>
+        <p>Soluciones integrales de mantenimiento, reparación y soporte tecnológico para empresas y personas. Expertos con más de 10 años de experiencia.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showSection('catalog')">Ver productos</button>
+          <button class="btn-outline" onclick="showSection('contact-section')">Contáctanos</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="num">500+</div><div class="lbl">Clientes</div></div>
+          <div class="stat-item"><div class="num">10+</div><div class="lbl">Años</div></div>
+          <div class="stat-item"><div class="num">98%</div><div class="lbl">Satisfacción</div></div>
+        </div>
+      </div>
+      <div class="hero-video">
+        <video autoplay muted loop playsinline>
+          <source src="PixVerse_V6_Image_Text_360P_Tu_computador_est_1.mp4" type="video/mp4">
+          <div style="padding:4rem;text-align:center;color:#8fa4d4;background:#1a3580;">🎬 Video publicitario<br>AZEROTH</div>
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="tag">Servicios</div>
+      <h2>¿Qué hacemos?</h2>
+      <p>Ofrecemos soluciones completas de soporte tecnológico para tu hogar o empresa</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem">
+      <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #e5e7eb;text-align:center;transition:all 0.25s" onmouseenter="this.style.boxShadow='0 20px 40px rgba(65,105,225,0.12)'" onmouseleave="this.style.boxShadow='none'">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🔧</div>
+        <h3 style="font-family:Rajdhani;font-size:1.25rem;font-weight:700;color:#0d1b4b;margin-bottom:0.5rem">Reparación</h3>
+        <p style="color:#6b7280;font-size:0.85rem;line-height:1.6">Diagnóstico y reparación de hardware, software, pantallas y componentes.</p>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #e5e7eb;text-align:center;transition:all 0.25s" onmouseenter="this.style.boxShadow='0 20px 40px rgba(65,105,225,0.12)'" onmouseleave="this.style.boxShadow='none'">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🛡️</div>
+        <h3 style="font-family:Rajdhani;font-size:1.25rem;font-weight:700;color:#0d1b4b;margin-bottom:0.5rem">Preventivo</h3>
+        <p style="color:#6b7280;font-size:0.85rem;line-height:1.6">Mantenimiento preventivo para maximizar la vida útil de tus equipos.</p>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #e5e7eb;text-align:center;transition:all 0.25s" onmouseenter="this.style.boxShadow='0 20px 40px rgba(65,105,225,0.12)'" onmouseleave="this.style.boxShadow='none'">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🌐</div>
+        <h3 style="font-family:Rajdhani;font-size:1.25rem;font-weight:700;color:#0d1b4b;margin-bottom:0.5rem">Redes</h3>
+        <p style="color:#6b7280;font-size:0.85rem;line-height:1.6">Instalación y configuración de redes empresariales y domésticas.</p>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #e5e7eb;text-align:center;transition:all 0.25s" onmouseenter="this.style.boxShadow='0 20px 40px rgba(65,105,225,0.12)'" onmouseleave="this.style.boxShadow='none'">
+        <div style="font-size:2.5rem;margin-bottom:1rem">☁️</div>
+        <h3 style="font-family:Rajdhani;font-size:1.25rem;font-weight:700;color:#0d1b4b;margin-bottom:0.5rem">Cloud</h3>
+        <p style="color:#6b7280;font-size:0.85rem;line-height:1.6">Migraciones y soporte en entornos cloud para empresas modernas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO SECTION -->
+  <div style="background:#0d1b4b;padding:3rem 1.5rem">
+    <div style="max-width:900px;margin:0 auto;text-align:center">
+      <div style="font-family:Rajdhani;font-size:2rem;color:#fff;font-weight:700;margin-bottom:1rem">🎬 Conoce nuestros servicios</div>
+      <p style="color:#8fa4d4;margin-bottom:2rem">Descubre cómo AZEROTH puede transformar tu infraestructura tecnológica</p>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(65,105,225,0.3)">
+        <video controls style="width:100%;display:block;max-height:400px;object-fit:cover">
+          <source src="PixVerse_V6_Image_Text_360P_Tu_computador_est_1.mp4" type="video/mp4">
+          <p style="padding:3rem;color:#8fa4d4">Video no disponible en este navegador</p>
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="tag">Catálogo</div>
+      <h2>Productos y componentes</h2>
+      <p>Encuentra los mejores productos tecnológicos para tu equipo o empresa</p>
+    </div>
+    <div class="filters" id="filter-btns">
+      <button class="filter-btn active" onclick="filterProducts('Todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterProducts('Hardware', this)">Hardware</button>
+      <button class="filter-btn" onclick="filterProducts('Software', this)">Software</button>
+      <button class="filter-btn" onclick="filterProducts('Periférico', this)">Periféricos</button>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="tag">Dashboard</div>
+      <h2>Panel empresarial</h2>
+      <p>Métricas y análisis de rendimiento en tiempo real</p>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-label">Ventas totales</div>
+        <div class="kpi-value">$437.7M</div>
+        <div class="kpi-sub">▲ +12.5% vs mes anterior</div>
+      </div>
+      <div class="kpi-card" style="--kpi-color:#10b981">
+        <div class="kpi-icon">👥</div>
+        <div class="kpi-label">Total clientes</div>
+        <div class="kpi-value">147</div>
+        <div class="kpi-sub">▲ +8 nuevos este mes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-label">Productos inventario</div>
+        <div class="kpi-value">57</div>
+        <div class="kpi-sub">Stock activo disponible</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-label">Ticket promedio</div>
+        <div class="kpi-value">$875K</div>
+        <div class="kpi-sub">▲ +5.2% este trimestre</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🏆</div>
+        <div class="kpi-label">Mejor mes</div>
+        <div class="kpi-value">Enero</div>
+        <div class="kpi-sub">$40.5M en ventas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⭐</div>
+        <div class="kpi-label">Satisfacción</div>
+        <div class="kpi-value">98%</div>
+        <div class="kpi-sub">Basado en 312 reseñas</div>
+      </div>
+    </div>
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <h4>📊 Ventas por mes (2025)</h4>
+        <div class="bar-chart" id="sales-chart"></div>
+      </div>
+      <div class="dash-card">
+        <h4>🏙️ Clientes por ciudad</h4>
+        <div class="bar-chart">
+          <div class="bar-row"><div class="bar-label">Bogotá</div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><div class="bar-val">38 clientes</div></div>
+          <div class="bar-row"><div class="bar-label">Medellín</div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><div class="bar-val">34 clientes</div></div>
+          <div class="bar-row"><div class="bar-label">Cali</div><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div><div class="bar-val">28 clientes</div></div>
+          <div class="bar-row"><div class="bar-label">Barranq.</div><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><div class="bar-val">24 clientes</div></div>
+        </div>
+        <h4 style="margin-top:1.5rem">🔧 Servicios más vendidos</h4>
+        <div class="bar-chart">
+          <div class="bar-row"><div class="bar-label">Reparación</div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><div class="bar-val">45%</div></div>
+          <div class="bar-row"><div class="bar-label">Preventivo</div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><div class="bar-val">30%</div></div>
+          <div class="bar-row"><div class="bar-label">Instalación</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="bar-val">15%</div></div>
+          <div class="bar-row"><div class="bar-label">Consultoría</div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><div class="bar-val">10%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-card" style="margin-top:1.5rem">
+      <h4>👥 Clientes recientes</h4>
+      <div style="overflow-x:auto">
+        <table class="clients-table" id="clients-table"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<section id="chatbot-section">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="tag">Asistente IA</div>
+      <h2>Chatbot interactivo</h2>
+      <p>Nuestro asistente virtual está disponible 24/7 para resolver tus dudas</p>
+    </div>
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>AzerothBot – Asistente Virtual</h4>
+          <p><span class="online-dot"></span>En línea – Responde en segundos</p>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg bot">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">¡Hola! Soy <strong>AzerothBot</strong>, el asistente virtual de <strong>AZEROTH</strong>. ¿En qué puedo ayudarte hoy? 😊</div>
+        </div>
+        <div class="msg bot">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">Puedo ayudarte con información sobre servicios, precios, horarios, productos en inventario y mucho más. ¡Pregúntame!</div>
+        </div>
+      </div>
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="sendQuick('¿Cuáles son los servicios disponibles?')">🔧 Servicios</button>
+        <button class="quick-btn" onclick="sendQuick('¿Cuál es el horario de atención?')">🕐 Horarios</button>
+        <button class="quick-btn" onclick="sendQuick('¿Cómo puedo pedir un presupuesto?')">💰 Presupuesto</button>
+        <button class="quick-btn" onclick="sendQuick('¿Tienen garantía en sus servicios?')">🛡️ Garantía</button>
+        <button class="quick-btn" onclick="sendQuick('¿Hacen reparaciones a domicilio?')">🏠 Domicilio</button>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Escribe tu pregunta aquí..." onkeypress="if(event.key==='Enter')sendMessage()">
+        <button class="chat-send" onclick="sendMessage()">Enviar ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOTIONS / FLYERS -->
+<section id="promo-section">
+  <div class="promo-wrap">
+    <div class="promo-header">
+      <div class="tag" style="background:rgba(65,105,225,0.2);color:#6a8fea">Promociones</div>
+      <h2>Volantes y publicidad</h2>
+      <p>Ofertas y materiales publicitarios de AZEROTH</p>
+    </div>
+    <div class="flyers-grid">
+      <div class="flyer-card">
+        <div class="flyer-icon">🔧</div>
+        <h4>Mantenimiento Preventivo</h4>
+        <p>Protege tu equipo con nuestro plan preventivo mensual. Diagnóstico completo, limpieza y optimización garantizada.</p>
+        <div class="flyer-tag">Desde $150,000</div>
+      </div>
+      <div class="flyer-card" style="background:linear-gradient(135deg,#1a2a6c,#0d1b4b)">
+        <div class="flyer-icon">💻</div>
+        <h4>Reparación Express</h4>
+        <p>¿Tu equipo falló? Lo reparamos en 24 horas con repuestos originales y garantía de 3 meses en todos los trabajos.</p>
+        <div class="flyer-tag">Garantía 3 meses</div>
+      </div>
+      <div class="flyer-card">
+        <div class="flyer-icon">🌐</div>
+        <h4>Redes Empresariales</h4>
+        <p>Instalación y configuración de infraestructura de red para empresas. WiFi empresarial, servidores y seguridad.</p>
+        <div class="flyer-tag">Consulta gratis</div>
+      </div>
+      <div class="flyer-card" style="background:linear-gradient(135deg,#0f2866,#0d1b4b)">
+        <div class="flyer-icon">🛡️</div>
+        <h4>Antivirus & Seguridad</h4>
+        <p>Protección completa para tus dispositivos. Licencias empresariales de antivirus con soporte técnico incluido.</p>
+        <div class="flyer-tag">Plan anual -30%</div>
+      </div>
+      <div class="flyer-card">
+        <div class="flyer-icon">☁️</div>
+        <h4>Migración Cloud</h4>
+        <p>Lleva tu empresa a la nube de forma segura y eficiente. Microsoft 365, Google Workspace y más.</p>
+        <div class="flyer-tag">Migración segura</div>
+      </div>
+      <div class="flyer-card" style="background:linear-gradient(135deg,#1a3580,#0d1b4b)">
+        <div class="flyer-icon">📦</div>
+        <h4>Pack Empresarial</h4>
+        <p>Todo incluido: mantenimiento mensual, soporte prioritario, visitas ilimitadas y hardware con descuento especial.</p>
+        <div class="flyer-tag">Ahorra 40%</div>
+      </div>
+    </div>
+    <div class="promo-video-wrap" style="margin-top:3rem">
+      <video controls style="width:100%;display:block;max-height:420px;object-fit:cover">
+        <source src="PixVerse_V6_Image_Text_360P_Tu_computador_est_1.mp4" type="video/mp4">
+        <div style="padding:3rem;text-align:center;color:#8fa4d4;background:#1a3580">🎬 Video publicitario de AZEROTH</div>
+      </video>
+    </div>
+    <!-- COLOR BRAND -->
+    <div style="margin-top:3rem;background:rgba(65,105,225,0.1);border-radius:16px;padding:2rem;border:1px solid rgba(65,105,225,0.2)">
+      <h3 style="font-family:Rajdhani;font-size:1.5rem;color:#fff;font-weight:700;margin-bottom:1.25rem;text-align:center">🎨 Identidad de marca</h3>
+      <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap">
+        <div style="text-align:center">
+          <div style="width:100px;height:100px;border-radius:16px;background:#4169E1;margin:0 auto 0.75rem;border:3px solid rgba(255,255,255,0.2)"></div>
+          <div style="color:#fff;font-weight:600;font-size:0.9rem">Azul Rey</div>
+          <div style="color:#8fa4d4;font-size:0.8rem">#4169E1</div>
+          <div style="color:#8fa4d4;font-size:0.78rem;margin-top:0.25rem">Confianza · Solidez · Tecnología</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:100px;height:100px;border-radius:16px;background:#F5F5DC;margin:0 auto 0.75rem;border:3px solid rgba(255,255,255,0.2)"></div>
+          <div style="color:#fff;font-weight:600;font-size:0.9rem">Blanco Hueso</div>
+          <div style="color:#8fa4d4;font-size:0.8rem">#F5F5DC</div>
+          <div style="color:#8fa4d4;font-size:0.78rem;margin-top:0.25rem">Orden · Claridad · Transparencia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login-section">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="tag">Acceso</div>
+      <h2>Iniciar sesión</h2>
+    </div>
+    <div class="form-grid">
+      <div class="form-illus">
+        <h2>Bienvenido de <span>nuevo</span></h2>
+        <p>Accede a tu panel de control, historial de servicios y gestiona tus solicitudes de mantenimiento.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-icon">📊</div>Dashboard personalizado con tus métricas</div>
+          <div class="feature-item"><div class="feature-icon">🔔</div>Notificaciones en tiempo real</div>
+          <div class="feature-item"><div class="feature-icon">📁</div>Historial completo de servicios</div>
+          <div class="feature-item"><div class="feature-icon">💬</div>Chat directo con técnicos</div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Iniciar sesión</h3>
+        <p>Ingresa tus credenciales para acceder</p>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tucorreo@empresa.com">
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" placeholder="••••••••">
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:1.25rem;font-size:0.82rem">
+          <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;color:#6b7280"><input type="checkbox"> Recordarme</label>
+          <a style="color:var(--azul);text-decoration:none;font-weight:600;cursor:pointer">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button class="form-submit" onclick="showToast('✅ Inicio de sesión exitoso')">Iniciar sesión</button>
+        <div class="form-link">¿No tienes cuenta? <a onclick="showSection('register-section')">Regístrate aquí</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register-section">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="tag">Registro</div>
+      <h2>Crear cuenta</h2>
+    </div>
+    <div class="form-grid">
+      <div class="form-illus">
+        <h2>Únete a <span>AZEROTH</span></h2>
+        <p>Crea tu cuenta y accede a todos nuestros servicios tecnológicos con descuentos exclusivos para miembros.</p>
+        <div class="feature-list">
+          <div class="feature-item"><div class="feature-icon">🎁</div>Descuento del 15% en tu primer servicio</div>
+          <div class="feature-item"><div class="feature-icon">🚀</div>Atención prioritaria garantizada</div>
+          <div class="feature-item"><div class="feature-icon">📱</div>App móvil incluida</div>
+          <div class="feature-item"><div class="feature-icon">🛡️</div>Garantía extendida en servicios</div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Crear cuenta</h3>
+        <p>Completa el formulario para registrarte</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Juan"></div>
+          <div class="form-group"><label>Apellido</label><input type="text" placeholder="García"></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="juan@empresa.com"></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="310 123 4567"></div>
+        <div class="form-group"><label>Ciudad</label>
+          <select><option value="">Selecciona tu ciudad</option><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option><option>Otra</option></select>
+        </div>
+        <div class="form-group"><label>Tipo de cliente</label>
+          <select><option>Persona natural</option><option>Empresa</option></select>
+        </div>
+        <div class="form-group"><label>Contraseña</label><input type="password" placeholder="Mínimo 8 caracteres"></div>
+        <div class="form-group"><label>Confirmar contraseña</label><input type="password" placeholder="Repite tu contraseña"></div>
+        <div style="margin-bottom:1.25rem;font-size:0.82rem;color:#6b7280">
+          <label style="display:flex;gap:0.5rem;cursor:pointer"><input type="checkbox"> Acepto los <a style="color:var(--azul)">términos y condiciones</a></label>
+        </div>
+        <button class="form-submit" onclick="showToast('🎉 Cuenta creada exitosamente')">Crear cuenta</button>
+        <div class="form-link">¿Ya tienes cuenta? <a onclick="showSection('login-section')">Inicia sesión</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact-section">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="tag">Contacto</div>
+      <h2>Contáctanos</h2>
+      <p>Estamos listos para ayudarte. Escríbenos y te respondemos en menos de 2 horas.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📍</div>
+          <div><h4>Ubicación</h4><p>Calle 72 #10-34, Bogotá<br>Medellín · Cali · Barranquilla</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📞</div>
+          <div><h4>Teléfono</h4><p>+57 601 234 5678<br>Línea gratuita: 01 8000 123 456</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">✉️</div>
+          <div><h4>Correo electrónico</h4><p>soporte@azeroth.co<br>ventas@azeroth.co</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🕐</div>
+          <div><h4>Horario de atención</h4><p>Lun – Vie: 8:00 AM – 6:00 PM<br>Sábados: 9:00 AM – 2:00 PM</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🚨</div>
+          <div><h4>Soporte de emergencia</h4><p>Disponible 24/7 para clientes<br>con plan empresarial activo</p></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Envíanos un mensaje</h3>
+        <p>Cuéntanos tu problema y te contactamos pronto</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>Empresa (opcional)</label><input type="text" placeholder="Tu empresa"></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="correo@ejemplo.com"></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="310 000 0000"></div>
+        <div class="form-group"><label>Tipo de servicio</label>
+          <select><option>Selecciona un servicio</option><option>Reparación de equipos</option><option>Mantenimiento preventivo</option><option>Instalación de redes</option><option>Antivirus y seguridad</option><option>Migración cloud</option><option>Otro</option></select>
+        </div>
+        <div class="form-group"><label>Mensaje</label><textarea placeholder="Describe tu problema o solicitud con el mayor detalle posible..."></textarea></div>
+        <button class="form-submit" onclick="showToast('📨 Mensaje enviado. Te responderemos pronto.')">Enviar mensaje</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">⚡ <span>AZEROTH</span></div>
+        <p>Soluciones integrales de mantenimiento tecnológico para empresas y personas. Confianza, calidad y respaldo técnico garantizado.</p>
+        <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+          <span style="background:rgba(65,105,225,0.2);color:#6a8fea;font-size:0.72rem;padding:0.25rem 0.65rem;border-radius:50px">🔧 Reparación</span>
+          <span style="background:rgba(65,105,225,0.2);color:#6a8fea;font-size:0.72rem;padding:0.25rem 0.65rem;border-radius:50px">🛡️ Preventivo</span>
+          <span style="background:rgba(65,105,225,0.2);color:#6a8fea;font-size:0.72rem;padding:0.25rem 0.65rem;border-radius:50px">☁️ Cloud</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a onclick="showSection('home')">Inicio</a></li>
+          <li><a onclick="showSection('catalog')">Catálogo</a></li>
+          <li><a onclick="showSection('dashboard')">Dashboard</a></li>
+          <li><a onclick="showSection('chatbot-section')">Chatbot</a></li>
+          <li><a onclick="showSection('promo-section')">Promociones</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a>Reparación de equipos</a></li>
+          <li><a>Mantenimiento preventivo</a></li>
+          <li><a>Instalación de redes</a></li>
+          <li><a>Antivirus y seguridad</a></li>
+          <li><a>Migración cloud</a></li>
+          <li><a>Consultoría TI</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Cuenta</h5>
+        <ul>
+          <li><a onclick="showSection('login-section')">Iniciar sesión</a></li>
+          <li><a onclick="showSection('register-section')">Registrarse</a></li>
+          <li><a onclick="showSection('contact-section')">Contáctanos</a></li>
+          <li><a>Términos de uso</a></li>
+          <li><a>Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AZEROTH. Todos los derechos reservados. · Bogotá, Colombia 🇨🇴</p>
+      <div class="social-links">
+        <a class="social-link" title="WhatsApp">💬</a>
+        <a class="social-link" title="Instagram">📷</a>
+        <a class="social-link" title="Facebook">👥</a>
+        <a class="social-link" title="LinkedIn">💼</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// PRODUCTS DATA from xlsx
+const products = [
+  {id:1,name:'HDD 1TB',cat:'Software',stock:49,price:148727,icon:'💾'},
+  {id:2,name:'RAM 8GB',cat:'Hardware',stock:25,price:391905,icon:'🧠'},
+  {id:3,name:'HDD 1TB',cat:'Periférico',stock:20,price:303327,icon:'💾'},
+  {id:4,name:'RAM 8GB',cat:'Hardware',stock:56,price:131108,icon:'🧠'},
+  {id:5,name:'Fuente Poder',cat:'Software',stock:52,price:341319,icon:'⚡'},
+  {id:6,name:'Teclado',cat:'Periférico',stock:46,price:290766,icon:'⌨️'},
+  {id:7,name:'Fuente Poder',cat:'Hardware',stock:56,price:220948,icon:'⚡'},
+  {id:8,name:'Mouse',cat:'Periférico',stock:67,price:71549,icon:'🖱️'},
+  {id:9,name:'RAM 8GB',cat:'Software',stock:21,price:43781,icon:'🧠'},
+  {id:10,name:'Fuente Poder',cat:'Periférico',stock:17,price:138893,icon:'⚡'},
+  {id:11,name:'Antivirus',cat:'Software',stock:93,price:240666,icon:'🛡️'},
+  {id:12,name:'Teclado',cat:'Software',stock:69,price:233353,icon:'⌨️'},
+  {id:13,name:'RAM 16GB',cat:'Hardware',stock:68,price:97137,icon:'🧠'},
+  {id:14,name:'SSD 512GB',cat:'Periférico',stock:72,price:59729,icon:'💿'},
+  {id:15,name:'Teclado',cat:'Software',stock:59,price:312850,icon:'⌨️'},
+  {id:16,name:'Mouse',cat:'Periférico',stock:47,price:361178,icon:'🖱️'},
+  {id:17,name:'SSD 512GB',cat:'Hardware',stock:98,price:367316,icon:'💿'},
+  {id:18,name:'Mouse',cat:'Hardware',stock:82,price:206702,icon:'🖱️'},
+  {id:19,name:'RAM 8GB',cat:'Software',stock:84,price:354822,icon:'🧠'},
+  {id:20,name:'Mouse',cat:'Software',stock:29,price:369872,icon:'🖱️'},
+  {id:21,name:'RAM 16GB',cat:'Hardware',stock:99,price:244462,icon:'🧠'},
+  {id:22,name:'SSD 512GB',cat:'Hardware',stock:36,price:361710,icon:'💿'},
+  {id:23,name:'Antivirus',cat:'Periférico',stock:25,price:89066,icon:'🛡️'},
+  {id:24,name:'Teclado',cat:'Hardware',stock:91,price:314395,icon:'⌨️'},
+];
+
+const clients = [
+  {id:1,nombre:'Andrés García',empresa:'CompuFix',ciudad:'Bogotá',tipo:'Persona',fecha:'2025-01-15'},
+  {id:2,nombre:'Carlos López',empresa:'DigitalPro',ciudad:'Medellín',tipo:'Empresa',fecha:'2025-02-19'},
+  {id:3,nombre:'Valentina Ruiz',empresa:'NetSystems',ciudad:'Medellín',tipo:'Empresa',fecha:'2025-11-23'},
+  {id:4,nombre:'Juan Pérez',empresa:'CompuFix',ciudad:'Cali',tipo:'Empresa',fecha:'2025-08-12'},
+  {id:5,nombre:'Ana Martínez',empresa:'InnovaTech',ciudad:'Medellín',tipo:'Empresa',fecha:'2025-12-08'},
+  {id:6,nombre:'Luis Torres',empresa:'Tech Solutions',ciudad:'Barranquilla',tipo:'Empresa',fecha:'2025-09-01'},
+  {id:7,nombre:'Camila Díaz',empresa:'HardSoft',ciudad:'Barranquilla',tipo:'Empresa',fecha:'2025-11-27'},
+  {id:8,nombre:'Pedro Gómez',empresa:'NetSystems',ciudad:'Bogotá',tipo:'Empresa',fecha:'2025-07-25'},
+];
+
+const salesByMonth = [
+  {mes:'Ene',val:40470368},{mes:'Feb',val:31991296},{mes:'Mar',val:32441734},
+  {mes:'Abr',val:39388946},{mes:'May',val:40045566},{mes:'Jun',val:33798438},
+  {mes:'Jul',val:39927570},{mes:'Ago',val:36078069},{mes:'Sep',val:34251458},
+  {mes:'Oct',val:36433450},{mes:'Nov',val:34678058},{mes:'Dic',val:38164048}
+];
+
+// CART
+let cart = [];
+
+function formatCOP(n){ return '$'+Math.round(n).toLocaleString('es-CO'); }
+
+// SECTIONS
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// PRODUCTS
+function renderProducts(filter='Todos'){
+  const grid = document.getElementById('products-grid');
+  const filtered = filter==='Todos' ? products : products.filter(p=>p.cat===filter);
+  grid.innerHTML = filtered.map(p=>`
+    <div class="product-card">
+      <span class="badge-stock">${p.stock} en stock</span>
+      <div class="product-img">${p.icon}</div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-stock">Stock disponible: ${p.stock} unidades</div>
+        <div class="product-price">${formatCOP(p.price)}</div>
+        <button class="add-cart-btn" onclick="addToCart(${p.id})">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// CART LOGIC
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  const existing = cart.find(x=>x.id===id);
+  if(existing){ existing.qty++; } else { cart.push({...p, qty:1}); }
+  updateCartUI();
+  showToast('✅ '+p.name+' agregado al carrito');
+}
+
+function updateCartUI(){
+  const count = cart.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cart-count').textContent = count;
+  const itemsEl = document.getElementById('cart-items');
+  if(!cart.length){itemsEl.innerHTML='<p style="color:#9ca3af;text-align:center;padding:2rem">Tu carrito está vacío</p>';document.getElementById('cart-total-val').textContent='$0';return;}
+  itemsEl.innerHTML = cart.map(p=>`
+    <div class="cart-item">
+      <div class="cart-item-icon">${p.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name} (${p.cat})</div>
+        <div class="cart-item-price">${formatCOP(p.price)} c/u</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+          <span style="font-size:0.9rem;font-weight:600;min-width:20px;text-align:center">${p.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+          <span style="margin-left:0.5rem;font-size:0.82rem;color:#9ca3af;cursor:pointer" onclick="removeFromCart(${p.id})">✕ eliminar</span>
+        </div>
+      </div>
+      <div style="font-weight:700;color:#0d1b4b;font-size:0.9rem">${formatCOP(p.price*p.qty)}</div>
+    </div>
+  `).join('');
+  const total = cart.reduce((a,b)=>a+b.price*b.qty,0);
+  document.getElementById('cart-total-val').textContent = formatCOP(total);
+}
+
+function changeQty(id, delta){
+  const item = cart.find(x=>x.id===id);
+  if(item){ item.qty += delta; if(item.qty<=0) cart = cart.filter(x=>x.id!==id); }
+  updateCartUI();
+}
+
+function removeFromCart(id){ cart = cart.filter(x=>x.id!==id); updateCartUI(); }
+function toggleCart(){ document.getElementById('cart-overlay').classList.toggle('open'); }
+function checkout(){ cart=[]; updateCartUI(); toggleCart(); showToast('🎉 ¡Compra realizada con éxito! Te contactaremos pronto.'); }
+
+// DASHBOARD CHART
+function renderDashboard(){
+  const max = Math.max(...salesByMonth.map(x=>x.val));
+  document.getElementById('sales-chart').innerHTML = salesByMonth.map(m=>`
+    <div class="bar-row">
+      <div class="bar-label" style="width:40px">${m.mes}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(m.val/max*100)}%"></div></div>
+      <div class="bar-val">${formatCOP(m.val/1000000)}M</div>
+    </div>
+  `).join('');
+
+  document.getElementById('clients-table').innerHTML = `
+    <thead><tr>
+      <th>ID</th><th>Nombre</th><th>Empresa</th><th>Ciudad</th><th>Tipo</th><th>Registro</th><th>Estado</th>
+    </tr></thead>
+    <tbody>${clients.map(c=>`
+      <tr>
+        <td style="font-weight:600;color:var(--azul)">#${String(c.id).padStart(3,'0')}</td>
+        <td style="font-weight:500">${c.nombre}</td>
+        <td>${c.empresa}</td>
+        <td>${c.ciudad}</td>
+        <td><span style="background:${c.tipo==='Empresa'?'#e8eeff':'#f0fdf4'};color:${c.tipo==='Empresa'?'#4169E1':'#166534'};padding:0.2rem 0.6rem;border-radius:50px;font-size:0.72rem;font-weight:600">${c.tipo}</span></td>
+        <td style="color:#9ca3af">${c.fecha}</td>
+        <td><span style="background:#f0fdf4;color:#166534;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.72rem;font-weight:600">✓ Activo</span></td>
+      </tr>`).join('')}
+    </tbody>`;
+}
+
+// CHATBOT
+const botResponses = {
+  'servicio': 'Ofrecemos: 🔧 Reparación de hardware y software, 🛡️ Mantenimiento preventivo, 🌐 Instalación de redes, 🦠 Antivirus y seguridad, ☁️ Migración cloud, y 🖥️ Consultoría TI empresarial.',
+  'horario': '📅 Nuestros horarios de atención son:\n• Lunes a Viernes: 8:00 AM – 6:00 PM\n• Sábados: 9:00 AM – 2:00 PM\n• Soporte emergencias 24/7 para clientes empresariales.',
+  'presupuesto': '💰 Para solicitar un presupuesto, puedes:\n1. Usar el formulario de Contacto en nuestra página\n2. Llamarnos al 601 234 5678\n3. Escribirnos al WhatsApp\nTe respondemos en menos de 2 horas hábiles.',
+  'garantía': '🛡️ Todos nuestros servicios incluyen garantía:\n• Reparaciones: 3 meses de garantía\n• Piezas instaladas: 6 meses\n• Plan empresarial: garantía extendida de 1 año',
+  'domicilio': '🏠 ¡Sí! Realizamos visitas a domicilio y empresas en Bogotá, Medellín, Cali y Barranquilla. El costo de desplazamiento se incluye en el presupuesto.',
+  'precio': '💵 Nuestros precios varían según el servicio. El diagnóstico básico es gratuito. Reparaciones desde $80,000. Mantenimiento preventivo desde $150,000. ¡Solicita tu cotización sin compromiso!',
+  'default': '🤖 Entiendo tu consulta. Para darte la información más precisa, te recomiendo contactarnos directamente o usar nuestro formulario de contacto. ¡Estamos para ayudarte! 😊'
+};
+
+function getBotResponse(msg){
+  const lower = msg.toLowerCase();
+  if(lower.includes('servicio') || lower.includes('qué hacen')) return botResponses.servicio;
+  if(lower.includes('horario') || lower.includes('hora') || lower.includes('atención')) return botResponses.horario;
+  if(lower.includes('presupuesto') || lower.includes('cotización') || lower.includes('costo')) return botResponses.presupuesto;
+  if(lower.includes('garantía') || lower.includes('garantia')) return botResponses.garantía;
+  if(lower.includes('domicilio') || lower.includes('visita')) return botResponses.domicilio;
+  if(lower.includes('precio') || lower.includes('valor') || lower.includes('cuánto') || lower.includes('cuanto')) return botResponses.precio;
+  return botResponses.default;
+}
+
+function sendMessage(){
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if(!msg) return;
+  addMsg(msg, 'user');
+  input.value = '';
+  const typing = document.createElement('div');
+  typing.className = 'msg bot'; typing.id = 'typing-indicator';
+  typing.innerHTML = '<div class="msg-avatar">🤖</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  document.getElementById('chat-messages').appendChild(typing);
+  scrollChat();
+  setTimeout(()=>{
+    document.getElementById('typing-indicator')?.remove();
+    addMsg(getBotResponse(msg), 'bot');
+  }, 1200);
+}
+
+function addMsg(text, type){
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg '+type;
+  div.innerHTML = `<div class="msg-avatar">${type==='bot'?'🤖':'YO'}</div><div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>`;
+  msgs.appendChild(div);
+  scrollChat();
+}
+
+function scrollChat(){ const m=document.getElementById('chat-messages'); m.scrollTop=m.scrollHeight; }
+function sendQuick(msg){ document.getElementById('chat-input').value=msg; sendMessage(); }
+
+// TOAST
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// INIT
+renderProducts();
+renderDashboard();
+updateCartUI();
+</script>
+</body>
+</html>
